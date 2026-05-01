@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#182033">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Classeur">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Classeur</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Navigation">
+        <div class="brand">
+          <img src="./icons/icon.svg" width="36" height="36" alt="">
+          <div>
+            <strong>Classeur</strong>
+            <span id="storageStatus">Stockage local</span>
+          </div>
+        </div>
+
+        <nav class="main-nav" aria-label="Vues">
+          <button class="nav-button is-active" data-view="folder">
+            <span data-icon="folder-tree"></span>
+            <span>Dossiers</span>
+          </button>
+          <button class="nav-button" data-view="favorites">
+            <span data-icon="star"></span>
+            <span>Favoris</span>
+          </button>
+          <button class="nav-button" data-view="recent">
+            <span data-icon="clock"></span>
+            <span>Récents</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-actions" aria-label="Actions rapides">
+          <button class="primary-action" data-action="new-folder">
+            <span data-icon="folder-plus"></span>
+            <span>Dossier</span>
+          </button>
+          <button class="secondary-action" data-action="new-note">
+            <span data-icon="file-plus"></span>
+            <span>Document</span>
+          </button>
+          <button class="secondary-action" data-action="import-file">
+            <span data-icon="upload"></span>
+            <span>Importer</span>
+          </button>
+          <button class="secondary-action" data-action="scan-file">
+            <span data-icon="scan"></span>
+            <span>Scanner</span>
+          </button>
+        </div>
+
+        <div class="tree-wrap">
+          <div class="section-label">Arborescence</div>
+          <div id="folderTree" class="folder-tree"></div>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <button class="icon-button menu-button" data-action="toggle-sidebar" aria-label="Ouvrir le menu">
+            <span data-icon="menu"></span>
+          </button>
+
+          <div class="search">
+            <span data-icon="search"></span>
+            <input id="searchInput" type="search" autocomplete="off" placeholder="Rechercher">
+          </div>
+
+          <div class="topbar-actions">
+            <button class="ghost-button" id="installButton" data-action="install-app" hidden>
+              <span data-icon="download"></span>
+              <span>Installer</span>
+            </button>
+            <button class="icon-button" data-action="export-backup" aria-label="Exporter une sauvegarde">
+              <span data-icon="archive"></span>
+            </button>
+            <button class="icon-button" data-action="import-backup" aria-label="Importer une sauvegarde">
+              <span data-icon="file-up"></span>
+            </button>
+          </div>
+        </header>
+
+        <section class="content">
+          <section class="library" aria-label="Contenu">
+            <div class="library-header">
+              <div>
+                <div class="breadcrumbs" id="breadcrumbs"></div>
+                <h1 id="viewTitle">Mes documents</h1>
+              </div>
+              <div class="view-tools">
+                <div class="add-menu-wrap">
+                  <button class="icon-button add-button" data-action="toggle-add-menu" aria-label="Ajouter dans ce dossier" aria-expanded="false">
+                    <span data-icon="plus"></span>
+                  </button>
+                  <div class="add-menu" id="addMenu" hidden>
+                    <button data-action="new-folder"><span data-icon="folder-plus"></span><span>Dossier</span></button>
+                    <button data-action="new-note"><span data-icon="file-plus"></span><span>Document</span></button>
+                    <button data-action="import-file"><span data-icon="upload"></span><span>Fichier</span></button>
+                    <button data-action="scan-file"><span data-icon="scan"></span><span>Photo / scan</span></button>
+                  </div>
+                </div>
+                <button class="icon-button is-active" data-action="set-grid" aria-label="Vue grille">
+                  <span data-icon="grid"></span>
+                </button>
+                <button class="icon-button" data-action="set-list" aria-label="Vue liste">
+                  <span data-icon="list"></span>
+                </button>
+              </div>
+            </div>
+
+            <div id="itemsView" class="items-grid" aria-live="polite"></div>
+          </section>
+
+          <aside class="detail-panel" id="detailPanel" aria-label="Détail">
+            <div id="detailContent" class="detail-content"></div>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <input id="fileInput" type="file" multiple hidden>
+    <input id="scanInput" type="file" accept="image/*,.pdf" capture="environment" hidden>
+    <input id="backupInput" type="file" accept="application/json,.json" hidden>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
